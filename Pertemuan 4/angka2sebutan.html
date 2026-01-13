@@ -1,0 +1,67 @@
+<DOCTYPE html>
+    <html>
+        <head>
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        </head>
+        <body class="bg-light">
+            <div class="container mt-5">
+                <div class="card p-4 shadow-sm">
+                    <h4>Penyebutan Angka (0-100)</h4>
+
+                    <div class="mb-3">
+                         <label class="form-label">Masukan angka (bilangan bulat)</label>
+                         <input type="number" id="angka" class="form-control" min="0" max="100" placeholder="misal: 23">   
+                    </div>
+                    <button class="btn btn-primary" onclick="konversi()">Proses!</button>
+
+                    <label class="fw-bold">
+                        Hasil : <span id="hsl">0</span>
+                    </label>
+
+                </div>
+            </div>
+
+            <script>
+                function konversi(){
+                    let n = parseInt(document.getElementById("angka").value);
+                    let hasil = document.getElementById("hsl");
+
+                    if (isNaN(n) || n<0 || n>100){
+                        hasil.innerText = "Input valid, bilangan bulat antara 0 - 100.";
+                        return;
+                    }
+
+                    hasil.innerText = angka2kata(n);
+                }
+
+                function angka2kata(n){
+                    const kata = ["nol", "satu","dua","tiga","empat","lima","enam","tujuh","delapan","sembilan",
+                                   "sepuluh","sebelas"
+                                ];
+                    
+                    if(n<=11){
+                        return kata[n]; //0-11
+                    }
+                    else if(n<20){
+                        return kata[n-10] + " belas"; //12-19
+                    }
+                    else if(n<100){
+                        //20 - 99
+                        let puluhan = Math.floor(n/10);
+                        let satuan = n % 10;
+
+                        let teks = kata[puluhan]+ " puluh";
+                        if(satuan !== 0 ){
+                            teks += " "+kata[satuan];
+                        }
+                        return teks;
+                    }
+                    else if(n===100){
+                        return "seratus";
+                    }
+                }
+
+            </script>
+
+        </body>
+    </html>

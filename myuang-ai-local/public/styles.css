@@ -1,0 +1,41 @@
+/* ====== Utility kecil di luar Tailwind ====== */
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+}
+
+/* Kartu glass morphism */
+.glass-card {
+  @apply rounded-3xl border border-white/20 bg-slate-950/60 backdrop-blur-glass shadow-glass p-5;
+}
+
+/* Kartu wishlist */
+.wishlist-card {
+  @apply rounded-2xl border border-white/15 bg-slate-950/70 p-4 flex flex-col gap-2;
+}
+
+/* Tombol nav di sidebar */
+.nav-link {
+  @apply w-full flex items-center rounded-2xl px-3 py-2 text-sm text-slate-200/80 hover:bg-white/5 hover:text-white transition;
+}
+
+.active-nav {
+  @apply bg-accent-soft text-white border border-indigo-500/40;
+}
+
+/* Halaman */
+.app-page {
+  /* dikontrol via JS: hidden / block */
+}
+
+/* Form field */
+.form-field label {
+  @apply block text-xs font-medium text-slate-300 mb-1;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  @apply w-full rounded-2xl border border-white/15 bg-slate-950/60 px-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/60;
+}

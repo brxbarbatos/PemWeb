@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MyUang - Safe Your Money</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind CDN untuk styling utility -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Config Tailwind (warna liquid glass dsb) -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              glass: {
+                border: "rgba(255, 255, 255, 0.2)",
+                bg: "rgba(15, 23, 42, 0.7)",
+                hover: "rgba(30, 64, 175, 0.55)",
+              },
+              accent: {
+                DEFAULT: "#4f46e5",
+                soft: "rgba(79, 70, 229, 0.1)",
+              },
+            },
+            boxShadow: {
+              glass: "0 18px 45px rgba(15, 23, 42, 0.6)",
+            },
+            backdropBlur: {
+              glass: "18px",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- CSS tambahan -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body
+    class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 text-slate-50 transition-colors duration-500"
+  >
+    <div class="flex min-h-screen">
+      <!-- SIDEBAR -->
+      <aside
+        id="sidebar"
+        class="hidden lg:flex w-64 flex-col border-r border-white/10 bg-slate-950/70 backdrop-blur-glass shadow-glass"
+      >
+        <!-- Logo -->
+        <div class="px-6 py-5 border-b border-white/10 flex items-center gap-3">
+          <div
+            class="h-10 w-10 rounded-2xl bg-accent-soft flex items-center justify-center"
+          >
+            <span class="text-xl">💸</span>
+          </div>
+          <div>
+            <h1 class="font-semibold text-lg tracking-tight">MyUang</h1>
+            <p class="text-xs text-slate-400">Safe Your Money</p>
+          </div>
+        </div>
+
+        <!-- Nav -->
+        <nav class="flex-1 px-3 py-4 space-y-1">
+          <button
+            class="nav-link active-nav"
+            data-target="dashboard"
+          >
+            <span class="mr-2">📊</span> Dashboard
+          </button>
+          <button class="nav-link" data-target="insert">
+            <span class="mr-2">➕</span> Tambah Wishlist
+          </button>
+          <button class="nav-link" data-target="history">
+            <span class="mr-2">📜</span> Riwayat Keuangan
+          </button>
+        </nav>
+
+        <!-- User / Logout -->
+        <div class="px-4 py-4 border-t border-white/10 flex items-center justify-between text-sm">
+          <div>
+            <p class="font-medium">Username</p>
+            <p class="text-xs text-slate-400">user@example.com</p>
+          </div>
+          <button
+            type="button"
+            class="inline-flex items-center rounded-full border border-white/15 px-3 py-1 text-xs text-red-300 hover:bg-red-500/10"
+          >
+            Keluar
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <div class="flex-1 flex flex-col">
+        <!-- Topbar -->
+        <header
+          class="sticky top-0 z-20 bg-slate-950/60 backdrop-blur-glass border-b border-white/10"
+        >
+          <div class="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+            <div class="flex items-center gap-2">
+              <!-- Burger -->
+              <button
+                id="burger-btn"
+                class="lg:hidden inline-flex items-center justify-center rounded-full border border-white/20 h-10 w-10 hover:bg-white/5"
+              >
+                <span id="burger-icon" class="text-xl">☰</span>
+              </button>
+              <div class="lg:hidden ml-1">
+                <h1 class="font-semibold">MyUang</h1>
+                <p class="text-xs text-slate-400">Safe Your Money</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <!-- Sisa saldo -->
+              <div
+                class="hidden sm:flex items-center gap-2 rounded-full border border-white/15 bg-slate-900/70 px-4 py-1.5 text-xs"
+              >
+                <span class="opacity-70">Sisa saldo:</span>
+                <span id="saldo-display" class="font-semibold text-emerald-300">
+                  Rp 2.500.000
+                </span>
+              </div>
+
+              <!-- Toggle tema -->
+              <button
+                id="theme-toggle"
+                class="inline-flex items-center justify-center rounded-full border border-white/20 h-10 w-10 hover:bg-white/5 text-sm"
+              >
+                <span id="theme-icon">🌙</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- CONTENT -->
+        <main class="flex-1">
+          <div class="max-w-6xl mx-auto px-4 py-6 space-y-8">
+            <!-- HERO TITLE -->
+            <section class="space-y-3">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">
+                personal financial wishlist
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-semibold">
+                Rencanakan keuanganmu dengan
+                <span class="text-indigo-400"> tenang dan terukur.</span>
+              </h2>
+              <p class="text-sm text-slate-400 max-w-xl">
+                Atur wishlist, pantau progres nabung, dan biarkan backend nanti
+                yang mengurus logika keuangannya. Kamu fokus di pengalaman
+                penggunanya.
+              </p>
+            </section>
+
+            <!-- SECTION: DASHBOARD -->
+            <section id="page-dashboard" class="app-page">
+              <!-- Ringkasan -->
+              <div class="grid gap-4 sm:grid-cols-3">
+                <div class="glass-card">
+                  <p class="text-xs text-slate-400 mb-1">Total Target Wishlist</p>
+                  <p class="text-lg font-semibold">Rp 15.000.000</p>
+                  <p class="text-xs text-slate-400 mt-1">
+                    Total nominal semua wishlist aktif.
+                  </p>
+                </div>
+
+                <div class="glass-card">
+                  <p class="text-xs text-slate-400 mb-1">Total Terkumpul</p>
+                  <p class="text-lg font-semibold text-emerald-300">
+                    Rp 3.500.000
+                  </p>
+                  <p class="text-xs text-slate-400 mt-1">
+                    Simulasi nominal uang yang sudah kamu sisihkan.
+                  </p>
+                </div>
+
+                <div class="glass-card">
+                  <p class="text-xs text-slate-400 mb-1">Progress</p>
+                  <div class="flex items-center justify-between mb-1">
+                    <p class="text-lg font-semibold">23%</p>
+                    <p class="text-xs text-slate-400">menuju wishlist terpenuhi</p>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full w-[23%] bg-gradient-to-r from-indigo-500 to-emerald-400"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Wishlist aktif -->
+              <div
+                class="mt-6 glass-card"
+              >
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="font-semibold flex items-center gap-2">
+                    <span>💖</span> Wishlist Aktif
+                  </h3>
+                  <button
+                    class="text-xs inline-flex items-center gap-1 rounded-full border border-white/10 px-3 py-1 hover:bg-white/5"
+                    data-target="insert"
+                    data-page-trigger
+                  >
+                    ➕ Tambah wishlist
+                  </button>
+                </div>
+
+                <div
+                  id="wishlist-list"
+                  class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
+                >
+                  <!-- Kartu contohnya -->
+                  <article class="wishlist-card">
+                    <header class="flex items-start justify-between gap-2">
+                      <div>
+                        <h4 class="font-semibold">iPad untuk kuliah</h4>
+                        <p class="text-xs text-slate-400">
+                          Perangkat untuk catatan digital & desain.
+                        </p>
+                      </div>
+                      <span
+                        class="text-[10px] rounded-full bg-indigo-500/10 border border-indigo-500/40 px-2 py-0.5"
+                      >
+                        Produktivitas
+                      </span>
+                    </header>
+
+                    <dl class="mt-3 space-y-1 text-xs">
+                      <div class="flex justify-between">
+                        <dt class="text-slate-400">Target harga</dt>
+                        <dd class="font-medium">Rp 7.000.000</dd>
+                      </div>
+                      <div class="flex justify-between">
+                        <dt class="text-slate-400">Terkumpul</dt>
+                        <dd class="font-medium text-emerald-300">
+                          Rp 1.500.000
+                        </dd>
+                      </div>
+                      <div class="flex justify-between">
+                        <dt class="text-slate-400">Deadline</dt>
+                        <dd>12 Des 2025</dd>
+                      </div>
+                    </dl>
+
+                    <div class="mt-3 w-full h-1.5 rounded-full bg-slate-800">
+                      <div
+                        class="h-full w-[21%] bg-gradient-to-r from-indigo-500 to-emerald-400"
+                      ></div>
+                    </div>
+
+                    <footer class="mt-3 flex items-center justify-between text-xs">
+                      <span class="text-slate-400">Status: Nabung pelan-pelan</span>
+                      <button
+                        type="button"
+                        class="rounded-full px-3 py-1 border border-white/10 hover:bg-white/5"
+                      >
+                        Tandai selesai
+                      </button>
+                    </footer>
+                  </article>
+
+                  <!-- Tambahkan contoh lainnya sesuai kebutuhan UI -->
+                </div>
+              </div>
+
+              <!-- AI Insight (placeholder) -->
+              <div class="mt-6 glass-card">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="font-semibold flex items-center gap-2">
+                    <span>✨</span> Insight dari AI
+                  </h3>
+                  <span class="text-[10px] rounded-full bg-slate-900/60 px-2 py-0.5">
+                    Backend akan isi
+                  </span>
+                </div>
+                <p class="text-sm text-slate-400 mb-3">
+                  Area ini bisa dipakai untuk rekomendasi AI: prioritas wishlist,
+                  saran budgeting, atau strategi nabung. Untuk sekarang hanya
+                  placeholder desain.
+                </p>
+                <div
+                  class="h-20 rounded-2xl border border-dashed border-white/15 flex items-center justify-center text-xs text-slate-500"
+                >
+                  <span>
+                    Contoh: “Mulai dari wishlist paling penting dengan tenor 6
+                    bulan, sisihkan Rp 400.000/bulan.”
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION: INSERT -->
+            <section id="page-insert" class="app-page hidden">
+              <div class="glass-card max-w-2xl">
+                <h3 class="font-semibold mb-1 flex items-center gap-2">
+                  <span>➕</span> Tambah Wishlist Baru
+                </h3>
+                <p class="text-xs text-slate-400 mb-4">
+                  Form ini hanya UI. Backend bebas menentukan skema data & API.
+                </p>
+
+                <form id="wishlist-form" class="space-y-4">
+                  <div class="grid gap-3 sm:grid-cols-2">
+                    <div class="form-field">
+                      <label for="item-name">Nama Barang</label>
+                      <input
+                        id="item-name"
+                        name="name"
+                        type="text"
+                        placeholder="Contoh: Headphone monitoring"
+                        required
+                      />
+                    </div>
+                    <div class="form-field">
+                      <label for="item-category">Kategori</label>
+                      <select id="item-category" name="category">
+                        <option value="Produktivitas">Produktivitas</option>
+                        <option value="Hiburan">Hiburan</option>
+                        <option value="Kebutuhan kuliah">Kebutuhan kuliah</option>
+                        <option value="Lainnya">Lainnya</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="grid gap-3 sm:grid-cols-3">
+                    <div class="form-field">
+                      <label for="item-price">Target Harga (Rp)</label>
+                      <input
+                        id="item-price"
+                        name="price"
+                        type="number"
+                        min="0"
+                        placeholder="7000000"
+                        required
+                      />
+                    </div>
+                    <div class="form-field">
+                      <label for="item-saved">Sudah Terkumpul (Rp)</label>
+                      <input
+                        id="item-saved"
+                        name="saved"
+                        type="number"
+                        min="0"
+                        placeholder="1500000"
+                      />
+                    </div>
+                    <div class="form-field">
+                      <label for="item-deadline">Target Tercapai</label>
+                      <input
+                        id="item-deadline"
+                        name="deadline"
+                        type="date"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="item-notes">Catatan</label>
+                    <textarea
+                      id="item-notes"
+                      name="notes"
+                      rows="3"
+                      placeholder="Kenapa wishlist ini penting buat kamu?"
+                    ></textarea>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="text-[11px] text-slate-400">
+                      <p>Checklist untuk backend:</p>
+                      <ul class="list-disc ml-4">
+                        <li>Validasi input & format rupiah</li>
+                        <li>Simpan ke database per-user</li>
+                        <li>Trigger rekomendasi AI jika diperlukan</li>
+                      </ul>
+                    </div>
+                    <button
+                      type="submit"
+                      class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400 px-5 py-2 text-sm font-medium shadow-glass hover:brightness-110"
+                    >
+                      Simpan wishlist (dummy)
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <!-- SECTION: HISTORY -->
+            <section id="page-history" class="app-page hidden">
+              <div class="glass-card">
+                <h3 class="font-semibold mb-1 flex items-center gap-2">
+                  <span>📜</span> Riwayat Keuangan Bulanan
+                </h3>
+                <p class="text-xs text-slate-400 mb-4">
+                  Contoh tampilan ringkasan pemasukan & pengeluaran. Backend
+                  bisa generate dari data transaksi asli.
+                </p>
+
+                <div class="space-y-4">
+                  <!-- Contoh bulan -->
+                  <div class="rounded-2xl border border-white/15 bg-slate-950/60 px-4 py-3">
+                    <div class="flex items-center justify-between mb-2">
+                      <p class="font-medium">November 2025</p>
+                      <span class="text-xs rounded-full bg-emerald-500/10 text-emerald-300 px-2 py-0.5">
+                        Surplus Rp 600.000
+                      </span>
+                    </div>
+                    <div class="grid gap-3 sm:grid-cols-3 text-xs">
+                      <div>
+                        <p class="text-slate-400 mb-0.5">Pemasukan</p>
+                        <p class="font-semibold text-emerald-300">
+                          Rp 3.000.000
+                        </p>
+                      </div>
+                      <div>
+                        <p class="text-slate-400 mb-0.5">Pengeluaran</p>
+                        <p class="font-semibold text-rose-300">
+                          Rp 2.400.000
+                        </p>
+                      </div>
+                      <div>
+                        <p class="text-slate-400 mb-0.5">Fokus bulan ini</p>
+                        <p>Bayar UKT & sisihkan untuk iPad.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tambahan contoh lain -->
+                  <div class="rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3 text-xs text-slate-400">
+                    Backend bisa:
+                    <ul class="list-disc ml-4 mt-1">
+                      <li>
+                        Menghitung total income/expense per bulan dari transaksi.
+                      </li>
+                      <li>
+                        Menandai wishlist yang sudah terpenuhi pada periode
+                        tertentu.
+                      </li>
+                      <li>
+                        Menyediakan API untuk grafik (bar/line chart).
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Script UI -->
+    <script src="script.js"></script>
+  </body>
+</html>

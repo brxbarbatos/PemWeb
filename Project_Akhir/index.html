@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>MyUang — Liquid Glass Edition</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="db.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+<div id="loginPage" class="auth-page">
+  <div class="auth-card glass">
+    <h1 class="app-title">MyUang</h1>
+    <p class="app-subtitle">Kelola wishlist & tabunganmu dengan gaya liquid glass 🍀</p>
+
+    <div id="loginError" class="alert-error" hidden></div>
+
+    <form id="loginForm" class="auth-form">
+      <label>Username
+        <input type="text" id="loginUsername" required>
+      </label>
+
+      <label>Password
+        <input type="password" id="loginPassword" placeholder="123456" required>
+      </label>
+
+      <button class="btn-primary" type="submit">Masuk</button>
+    </form>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="appShell" class="hidden">
+
+  <!-- FLOATING MENU BUTTON -->
+  <button id="fabMenu" class="fab">☰</button>
+
+  <!-- POPUP MENU -->
+  <div id="fabPopup" class="fab-popup glass hidden">
+    <button class="fab-item" data-page="page-dashboard">🏠 Dashboard</button>
+    <button class="fab-item" data-page="page-insert">➕ Insert Money</button>
+    <button class="fab-item" data-page="page-history">📊 History</button>
+    <button id="themeToggle" class="fab-item">🌙 Theme</button>
+    <button id="logoutBtn" class="fab-item danger">⟲ Logout</button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+
+    <!-- PAGE : DASHBOARD -->
+    <section id="page-dashboard" class="page active">
+
+      <h1 class="page-title">Dashboard</h1>
+
+      <div class="glass card-summary">
+        <h2>Sisa Saldo</h2>
+        <p id="summaryIncome">Total Income: Rp 0</p>
+        <p id="summaryOutcome">Total Outcome: Rp 0</p>
+        <p id="summaryBalance" class="balance">Saldo: Rp 0</p>
+      </div>
+
+      <h2 class="section-title">Wishlist Kamu</h2>
+      <div id="wishlistArea" class="wishlist-area glass">
+        <p>Belum ada wishlist. Tambahkan produk di menu Insert Money.</p>
+      </div>
+
+    </section>
+
+    <!-- PAGE : INSERT -->
+    <section id="page-insert" class="page">
+      <h1 class="page-title">Tambah Wishlist</h1>
+
+      <form id="wishlist-form" class="form glass">
+
+        <label>Nama Produk
+          <input type="text" id="productName" required>
+        </label>
+
+        <label>Link Produk
+          <input type="url" id="productLink" required>
+        </label>
+
+        <label>Harga Produk
+          <input type="number" id="productPrice" required>
+        </label>
+
+        <label>Pemasukan Bulanan
+          <input type="number" id="monthlyIncome" required>
+        </label>
+
+        <label>Gambar Produk
+          <input type="file" id="productImage" accept="image/*">
+        </label>
+
+        <button class="btn-primary" type="submit">Simpan</button>
+      </form>
+
+      <p id="insert-message" class="alert-success" hidden></p>
+    </section>
+
+    <!-- PAGE : HISTORY -->
+    <section id="page-history" class="page">
+      <h1 class="page-title">Riwayat Tabungan</h1>
+
+      <div class="chart glass">
+        <canvas id="historyChart"></canvas>
+      </div>
+
+      <ul id="historyItems" class="history-list glass"></ul>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>

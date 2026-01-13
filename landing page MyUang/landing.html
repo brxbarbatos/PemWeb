@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>MyUang — Safe Your Money</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="landing.css" />
+  <script defer src="landing.js"></script>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <!-- SLOT LOGO KECIL (NAVBAR)
+             GANTI BAGIAN INI DENGAN <img> LOGO KECILMU SENDIRI, misal:
+             <img src="img/logo-small.png" alt="Logo MyUang" class="nav-logo-img" />
+        -->
+        <div class="nav-logo-slot">
+          <img src="gambar/wishlist.svg" alt="Login" class="step-icon-img" />
+        </div>
+        <span>MyUang</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#hero">Beranda</a>
+        <a href="#why">Fitur</a>
+        <a href="#steps">Alur</a>
+        <a href="#simulator">Simulator</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn-outline">Login</a>
+      </div>
+
+      <button class="nav-burger" id="navBurger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="nav-links-mobile" id="navMobile">
+      <a href="#hero">Beranda</a>
+      <a href="#why">Fitur</a>
+      <a href="#steps">Alur</a>
+      <a href="#simulator">Simulator</a>
+      <a href="index.html" class="btn-outline mobile-login">Login</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-band">
+        <div class="hero-band-inner">
+          <h1>MyUang Web</h1>
+          <p>Safe your money. Atur wishlist & tabungan.</p>
+        </div>
+      </div>
+
+      <!-- SLOT LOGO BESAR DI AWAL LANDING PAGE
+           GANTI DIV DI DALAMNYA DENGAN <img> LOGO UTAMA, misal:
+           <img src="img/logo-main.png" alt="Logo MyUang" class="hero-main-logo-img" />
+      -->
+      <div class="hero-main-logo-box">
+        <span class="hero-main-logo-text"></span>
+        <img src="gambar/wishlist.svg" alt="Login" class="step-icon-img" />
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-text reveal">
+          <h2>Dashboard finansial yang simpel dan rapi.</h2>
+
+          <div class="hero-buttons">
+            <a href="index.html" class="btn-primary">Mulai dari Login</a>
+            <button class="btn-secondary" id="scrollToWhy">Lihat blok fitur</button>
+          </div>
+
+          <div class="hero-pills">
+            <span class="pill">Wishlist</span>
+            <span class="pill">Estimasi tabungan</span>
+            <span class="pill">Riwayat income / out</span>
+          </div>
+
+          <div class="hero-scroll-hint">
+            <span class="scroll-dot"></span>
+            <span>Scroll ke bawah untuk melihat blok penjelasan</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <!-- Ilustrasi mockup dashboard -->
+          <div class="mockup">
+            <div class="mockup-header">Tampilan Dashboard</div>
+            <div class="mockup-body">
+              <div class="mockup-card">
+                <div class="mockup-label">Sisa saldo</div>
+                <div class="mockup-value">Rp 1.250.000</div>
+              </div>
+              <div class="mockup-row">
+                <div class="mockup-card small">
+                  <div class="mockup-label">Wishlist</div>
+                  <div class="mockup-value">3 item</div>
+                </div>
+                <div class="mockup-card small">
+                  <div class="mockup-label">Terbeli</div>
+                  <div class="mockup-value">5 item</div>
+                </div>
+              </div>
+              <div class="mockup-bar">
+                <div class="mockup-bar-fill"></div>
+              </div>
+              <div class="mockup-placeholder-box">
+                Tambahkan ringkasan singkat di area ini.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STRIP STATISTIK -->
+      <div class="stats-strip reveal" id="statsStrip">
+        <div class="stats-inner">
+          <div class="stat-item">
+            <div class="stat-number" data-target="10">0</div>
+            <div class="stat-label">Slot wishlist per user</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="3">0</div>
+            <div class="stat-label">Halaman inti MyUang</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-target="100">0</div>
+            <div class="stat-label">Kontrol keuangan di tanganmu</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FITUR / BLOK PENJELASAN -->
+    <section class="section section-alt" id="why">
+      <div class="section-header reveal">
+        <h2>Blok Fitur Utama</h2>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card reveal">
+          <!-- SLOT ICON FITUR 1
+               GANTI <div> INI DENGAN <img> ICON, misal:
+               <img src="img/icon-wishlist.png" alt="Wishlist" class="feature-icon-img" />
+          -->
+          <div class="feature-icon">
+            <img src="gambar/wishlist.svg" alt="Login" class="step-icon-img" />
+          </div>
+          <h3>Wishlist</h3>
+          <div class="placeholder-box">
+          </div>
+        </article>
+
+        <article class="feature-card reveal">
+          <!-- SLOT ICON FITUR 2 -->
+          <div class="feature-icon">
+            <img src="gambar/estimasi.svg" alt="Login" class="step-icon-img" />
+          </div>
+          <h3>Estimasi Tabungan</h3>
+          <div class="placeholder-box">
+          </div>
+        </article>
+
+        <article class="feature-card reveal">
+          <!-- SLOT ICON FITUR 3 -->
+          <div class="feature-icon">
+            <img src="gambar/waktu.svg" alt="Login" class="step-icon-img" />
+          </div>
+          <h3>Riwayat</h3>
+          <div class="placeholder-box">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ALUR PENGGUNAAN -->
+    <section class="section" id="steps">
+      <div class="section-header reveal">
+        <h2>Blok Alur Penggunaan</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-number">01</div>
+          <!-- SLOT ICON STEP 1 -->
+          <div class="step-icon">
+            <img src="gambar/login.svg" alt="Login" class="step-icon-img" />
+          </div>
+          <h3>Login</h3>
+          <div class="placeholder-box">
+          </div>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-number">02</div>
+          <!-- SLOT ICON STEP 2 -->
+          <div class="step-icon">
+            <img src="gambar/input.svg" alt="Login" class="step-icon-img" />
+          </div>
+          <h3>Input Data</h3>
+          <div class="placeholder-box">
+          </div>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-number">03</div>
+          <!-- SLOT ICON STEP 3 -->
+          <div class="step-icon">
+            <img src="gambar/checklist.svg" alt="Login" class="step-icon-img" />
+          </div>
+          <h3>Checklist & Pantau</h3>
+          <div class="placeholder-box">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULATOR -->
+    <section class="section section-alt" id="simulator">
+      <div class="section-header reveal">
+        <h2>Blok Simulator Tabungan</h2>
+      </div>
+
+      <div class="simulator-grid">
+        <div class="sim-card reveal">
+          <label>
+            Harga barang incaran
+            <span class="sim-value" id="simPriceLabel">Rp 1.500.000</span>
+            <input
+              type="range"
+              id="simPrice"
+              min="500000"
+              max="10000000"
+              step="500000"
+              value="1500000"
+            />
+          </label>
+
+          <label>
+            Uang tabungan per bulan
+            <span class="sim-value" id="simIncomeLabel">Rp 500.000</span>
+            <input
+              type="range"
+              id="simIncome"
+              min="100000"
+              max="5000000"
+              step="100000"
+              value="500000"
+            />
+          </label>
+        </div>
+
+        <div class="sim-result-card reveal">
+          <h3>Hasil Simulasi</h3>
+          <p id="simMonthsText" class="sim-main-text">
+            Butuh sekitar <strong>3 bulan</strong>.
+          </p>
+
+          <div class="sim-progress">
+            <div class="sim-progress-bar">
+              <div class="sim-progress-fill" id="simProgressFill"></div>
+            </div>
+            <div class="sim-progress-labels">
+              <span>Perkiraan kelancaran</span>
+              <span id="simProgressPercent">0%</span>
+            </div>
+          </div>
+
+          <div class="placeholder-box small">
+            Ruang untuk catatan tambahan dari hasil simulasi.
+          </div>
+
+          <button
+            class="btn-primary sim-cta"
+            onclick="window.location.href='index.html'"
+          >
+            Masuk ke Dashboard
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-main">
+          <h4>Area Footer MyUang</h4>
+          <div class="placeholder-box footer-box">
+            Tambahkan informasi singkat tentang project / kontak di sini.
+          </div>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h5>Menu</h5>
+            <a href="#hero">Beranda</a>
+            <a href="#why">Fitur</a>
+            <a href="#steps">Alur</a>
+          </div>
+          <div class="footer-col">
+            <h5>Lainnya</h5>
+            <a href="#simulator">Simulator</a>
+          </div>
+          <div class="footer-col">
+            <h5>Kustomisasi</h5>
+            <a href="#hero">Logo & branding</a>
+            <a href="#why">Teks promosi</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© MyUang Web, 2025.</span>
+        <span class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top" id="scrollTopBtn" aria-label="Kembali ke atas">
+    ↑
+  </button>
+</body>
+</html>

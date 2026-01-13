@@ -1,0 +1,40 @@
+<DOCTYPE html>
+    <html>
+        <head>
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        </head>
+        <body class="bg-light">
+            <div class="container mt-5">
+                <div class="card p-4 shadow-sm">
+                    <h3 class="mb-3">Penjumlahan Sederhana</h3>
+                    
+                    <div class="row mb-3">
+                        <div class="col">
+                            <input type="text" id="angka1" class="form-control" placeholder="Bilangan 1">
+                        </div>
+                        <div class="col">
+                            <input type="text" id="angka2" class="form-control" placeholder="Bilangan 2">
+                        </div>
+                        <div class="col-auto">
+                            <button class="btn btn-primary" onclick="hitung()">=</button>
+                        </div>
+                    </div>
+
+                    <label class="fw-bold">
+                        Hasil : <span id="hsl">0</span>
+                    </label>
+
+                </div>
+            </div>
+
+            <script>
+                function hitung(){
+                    let a = parseFloat(document.getElementById("angka1").value) || 0;
+                    let b = parseFloat(document.getElementById("angka2").value) || 0;
+                    let c = a + b;
+                    document.getElementById("hsl").innerText = c;
+                }
+            </script>
+
+        </body>
+    </html>

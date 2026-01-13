@@ -1,0 +1,8 @@
+{
+  "name": "MyUang - AI Financial Wishlist",
+  "description": "A liquid-glass aesthetic financial tracker that uses Gemini AI to recommend products based on your wishlist and helps you plan your savings.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
